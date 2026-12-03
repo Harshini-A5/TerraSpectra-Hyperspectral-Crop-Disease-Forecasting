@@ -1,0 +1,42 @@
+GROUPED SPECTRAL FEATURE IMPORTANCE
+==================================================
+Model: PCA + Logistic Regression
+Method: Grouped Permutation Importance
+Training samples: 163
+Test samples: 41
+Spectral bands: 204
+Group size: 10
+Permutation repeats: 20
+Baseline macro F1: 0.6466
+
+GROUP IMPORTANCE RESULTS
+--------------------------------------------------
+ 1. Var109-Var118 | Importance: 0.086618 | Std: 0.066678
+ 2. Var99-Var108 | Importance: 0.025732 | Std: 0.037552
+ 3. Var89-Var98 | Importance: 0.008913 | Std: 0.049918
+ 4. Var199-Var208 | Importance: 0.000000 | Std: 0.000000
+ 5. Var209-Var212 | Importance: 0.000000 | Std: 0.000000
+ 6. Var189-Var198 | Importance: -0.005781 | Std: 0.011562
+ 7. Var179-Var188 | Importance: -0.010117 | Std: 0.013787
+ 8. Var29-Var38 | Importance: -0.012590 | Std: 0.059664
+ 9. Var159-Var168 | Importance: -0.014377 | Std: 0.016913
+10. Var169-Var178 | Importance: -0.017118 | Std: 0.020816
+11. Var19-Var28 | Importance: -0.020632 | Std: 0.049681
+12. Var149-Var158 | Importance: -0.030169 | Std: 0.020835
+13. Var129-Var138 | Importance: -0.034270 | Std: 0.032775
+14. Var139-Var148 | Importance: -0.034535 | Std: 0.022812
+15. Var9-Var18 | Importance: -0.038687 | Std: 0.042928
+16. Var79-Var88 | Importance: -0.053746 | Std: 0.043852
+17. Var49-Var58 | Importance: -0.055634 | Std: 0.037409
+18. Var59-Var68 | Importance: -0.057556 | Std: 0.042241
+19. Var39-Var48 | Importance: -0.063426 | Std: 0.035920
+20. Var69-Var78 | Importance: -0.068795 | Std: 0.029433
+21. Var119-Var128 | Importance: -0.090178 | Std: 0.033020
+
+INTERPRETATION
+--------------------------------------------------
+Positive importance means shuffling the entire group
+reduced macro F1.
+Negative importance means shuffling the group improved
+macro F1 on this test set.
+These are model-dependent exploratory results.

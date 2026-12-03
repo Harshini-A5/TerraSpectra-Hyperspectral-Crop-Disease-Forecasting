@@ -1,0 +1,48 @@
+PCA MISCLASSIFICATION ANALYSIS
+=============================================
+Training samples: 163
+Test samples: 41
+Accuracy: 0.6585
+Macro F1-score: 0.6466
+Incorrect predictions: 14
+
+ERRORS BY ACTUAL CLASS
+---------------------------------------------
+non: 11/16 errors (68.75%)
+oui: 3/16 errors (18.75%)
+sain: 0/9 errors (0.00%)
+
+ERROR RATE BY GRAPE VARIETY
+---------------------------------------------
+Chardonnay: 2/7 (28.57%)
+Colombard: 0/3 (0.00%)
+Duras: 2/6 (33.33%)
+Fer: 1/4 (25.00%)
+Gamay: 3/8 (37.50%)
+Loin de l'œil: 2/4 (50.00%)
+Mauzac: 4/9 (44.44%)
+
+ERROR RATE BY VINEYARD PLOT
+---------------------------------------------
+Couffouleux: 2/9 (22.22%)
+DEVT: 6/13 (46.15%)
+LISLE SUR TARN: 2/7 (28.57%)
+Rabastens: 4/9 (44.44%)
+Terral: 0/3 (0.00%)
+
+INCORRECTLY CLASSIFIED SAMPLES
+---------------------------------------------
+Fdmz7 | Actual: oui | Predicted: sain | Variety: Mauzac | Plot: DEVT
+Noch2 | Actual: non | Predicted: oui | Variety: Chardonnay | Plot: LISLE SUR TARN
+Noga3 | Actual: non | Predicted: oui | Variety: Gamay | Plot: Couffouleux
+Noga18 | Actual: non | Predicted: oui | Variety: Gamay | Plot: Rabastens
+Noll5 | Actual: non | Predicted: sain | Variety: Loin de l'œil | Plot: DEVT
+Nomz3 | Actual: non | Predicted: sain | Variety: Mauzac | Plot: DEVT
+Noch7 | Actual: non | Predicted: sain | Variety: Chardonnay | Plot: LISLE SUR TARN
+Nodu4 | Actual: non | Predicted: oui | Variety: Duras | Plot: Rabastens
+Fdga14 | Actual: oui | Predicted: non | Variety: Gamay | Plot: Rabastens
+Fdmz5 | Actual: oui | Predicted: sain | Variety: Mauzac | Plot: DEVT
+Nofe5 | Actual: non | Predicted: oui | Variety: Fer | Plot: Couffouleux
+Noll4 | Actual: non | Predicted: oui | Variety: Loin de l'œil | Plot: DEVT
+Nodu2 | Actual: non | Predicted: oui | Variety: Duras | Plot: Rabastens
+Nomz2 | Actual: non | Predicted: oui | Variety: Mauzac | Plot: DEVT

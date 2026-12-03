@@ -1,0 +1,42 @@
+SPECTRAL FEATURE IMPORTANCE ANALYSIS
+==================================================
+Method: Permutation Importance
+Model: PCA + Logistic Regression
+Training samples: 163
+Test samples: 41
+Spectral bands analysed: 204
+Permutation repeats: 10
+Baseline test macro F1: 0.6466
+
+TOP 20 IMPORTANT SPECTRAL BANDS
+--------------------------------------------------
+ 1. Var46 | Importance: 0.000000 | Std: 0.000000
+ 2. Var47 | Importance: 0.000000 | Std: 0.000000
+ 3. Var48 | Importance: 0.000000 | Std: 0.000000
+ 4. Var49 | Importance: 0.000000 | Std: 0.000000
+ 5. Var50 | Importance: 0.000000 | Std: 0.000000
+ 6. Var69 | Importance: 0.000000 | Std: 0.000000
+ 7. Var70 | Importance: 0.000000 | Std: 0.000000
+ 8. Var71 | Importance: 0.000000 | Std: 0.000000
+ 9. Var72 | Importance: 0.000000 | Std: 0.000000
+10. Var73 | Importance: 0.000000 | Std: 0.000000
+11. Var74 | Importance: 0.000000 | Std: 0.000000
+12. Var75 | Importance: 0.000000 | Std: 0.000000
+13. Var76 | Importance: 0.000000 | Std: 0.000000
+14. Var77 | Importance: 0.000000 | Std: 0.000000
+15. Var78 | Importance: 0.000000 | Std: 0.000000
+16. Var79 | Importance: 0.000000 | Std: 0.000000
+17. Var80 | Importance: 0.000000 | Std: 0.000000
+18. Var81 | Importance: 0.000000 | Std: 0.000000
+19. Var82 | Importance: 0.000000 | Std: 0.000000
+20. Var128 | Importance: 0.000000 | Std: 0.000000
+
+INTERPRETATION
+--------------------------------------------------
+Higher positive importance means shuffling that band
+reduced the model's macro F1 score.
+Near-zero or negative importance indicates little
+measured contribution under this evaluation.
+
+Note: These are model-dependent permutation scores,
+not proof of biological or causal importance.
