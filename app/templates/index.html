@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerraSpectra | Grapevine Disease Classification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon">T</div>
+            <div>
+                <h1>TerraSpectra</h1>
+                <p>Hyperspectral Crop Disease Classification</p>
+            </div>
+        </div>
+        <span class="status">ML MODEL READY</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <p class="eyebrow">MACHINE LEARNING DASHBOARD</p>
+            <h2>Grapevine Health Analysis</h2>
+            <p>
+                Analyze hyperspectral measurements using a trained
+                PCA and Logistic Regression classification model.
+            </p>
+        </section>
+
+        <section class="upload-card">
+            <div class="section-heading">
+                <span class="step">01</span>
+                <div>
+                    <h3>Upload Spectral Data</h3>
+                    <p>Upload a CSV containing 204 spectral band measurements.</p>
+                </div>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data">
+                <label for="spectral_file" class="upload-area">
+                    <span class="upload-icon">↑</span>
+                    <strong>Choose your CSV file</strong>
+                    <span id="file-name">Select a CSV file from your computer</span>
+                    <input
+                        type="file"
+                        name="spectral_file"
+                        id="spectral_file"
+                        accept=".csv"
+                        required
+                    >
+                </label>
+
+                <button type="submit" class="predict-button">
+                    Analyze Sample
+                    <span>→</span>
+                </button>
+            </form>
+
+            <p class="note">
+                Expected input: one header row followed by at least one
+                sample row containing 204 numeric spectral values.
+            </p>
+        </section>
+
+        {% if error %}
+        <section class="error-card">
+            <h3>Unable to process sample</h3>
+            <p>{{ error }}</p>
+        </section>
+        {% endif %}
+
+        {% if prediction %}
+        <section class="result-card">
+            <p class="eyebrow">02 · PREDICTION RESULT</p>
+            <h3>Classification Complete</h3>
+
+            <div class="prediction">
+                <div>
+                    <span class="result-label">Predicted class</span>
+                    <h2>{{ prediction.class_name }}</h2>
+                    <p>Class code: {{ prediction.class_code }}</p>
+                </div>
+                <div class="confidence">
+                    <strong>{{ prediction.confidence }}%</strong>
+                    <span>Model confidence</span>
+                </div>
+            </div>
+
+            <h4>Class Probability Breakdown</h4>
+
+            {% for item in prediction.probabilities %}
+            <div class="probability-row">
+                <div class="probability-heading">
+                    <span>{{ item.name }}</span>
+                    <strong>{{ item.value }}%</strong>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill"
+                         style="width: {{ item.value }}%">
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+            <p class="disclaimer">
+                This is an experimental model prediction based on the
+                uploaded spectral measurements. It is not a confirmed
+                agricultural diagnosis.
+            </p>
+        </section>
+        {% endif %}
+
+        <section class="model-info">
+            <h3>Model Information</h3>
+            <div class="info-grid">
+                <div>
+                    <span>Algorithm</span>
+                    <strong>Logistic Regression</strong>
+                </div>
+                <div>
+                    <span>Dimensionality Reduction</span>
+                    <strong>PCA (95% variance)</strong>
+                </div>
+                <div>
+                    <span>Input Features</span>
+                    <strong>204 spectral bands</strong>
+                </div>
+                <div>
+                    <span>Output Classes</span>
+                    <strong>3 grapevine classes</strong>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>TerraSpectra · Hyperspectral Crop Disease Classification</p>
+        <span>Machine Learning Project</span>
+    </footer>
+
+    <script>
+        const fileInput = document.getElementById("spectral_file");
+        const fileName = document.getElementById("file-name");
+
+        fileInput.addEventListener("change", function () {
+            fileName.textContent = this.files.length
+                ? this.files[0].name
+                : "Select a CSV file from your computer";
+        });
+    </script>
+
+</body>
+</html>
