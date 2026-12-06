@@ -25,10 +25,7 @@
         <section class="hero">
             <p class="eyebrow">MACHINE LEARNING DASHBOARD</p>
             <h2>Grapevine Health Analysis</h2>
-            <p>
-                Analyze hyperspectral measurements using a trained
-                PCA and Logistic Regression classification model.
-            </p>
+            <p>Analyze hyperspectral measurements using a trained PCA and Logistic Regression classification model.</p>
         </section>
 
         <section class="upload-card">
@@ -45,25 +42,15 @@
                     <span class="upload-icon">↑</span>
                     <strong>Choose your CSV file</strong>
                     <span id="file-name">Select a CSV file from your computer</span>
-                    <input
-                        type="file"
-                        name="spectral_file"
-                        id="spectral_file"
-                        accept=".csv"
-                        required
-                    >
+                    <input type="file" name="spectral_file" id="spectral_file" accept=".csv" required>
                 </label>
 
                 <button type="submit" class="predict-button">
-                    Analyze Sample
-                    <span>→</span>
+                    Analyze Sample <span>→</span>
                 </button>
             </form>
 
-            <p class="note">
-                Expected input: one header row followed by at least one
-                sample row containing 204 numeric spectral values.
-            </p>
+            <p class="note">Expected input: one header row followed by at least one sample row containing 204 numeric spectral values.</p>
         </section>
 
         {% if error %}
@@ -99,20 +86,79 @@
                     <strong>{{ item.value }}%</strong>
                 </div>
                 <div class="progress-track">
-                    <div class="progress-fill"
-                         style="width: {{ item.value }}%">
-                    </div>
+                    <div class="progress-fill" style="width: {{ item.value }}%"></div>
                 </div>
             </div>
             {% endfor %}
 
-            <p class="disclaimer">
-                This is an experimental model prediction based on the
-                uploaded spectral measurements. It is not a confirmed
-                agricultural diagnosis.
-            </p>
+            <p class="disclaimer">This is an experimental model prediction based on the uploaded spectral measurements. It is not a confirmed agricultural diagnosis.</p>
         </section>
         {% endif %}
+
+        <section class="performance-section">
+            <p class="eyebrow">03 · MODEL EVALUATION</p>
+            <h2>Model Performance</h2>
+            <p class="performance-intro">Evaluation results for PCA + Logistic Regression using Leave-One-Plot-Out cross-validation.</p>
+
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <span>Overall Accuracy</span>
+                    <strong>69.12%</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Overall Macro F1</span>
+                    <strong>69.81%</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Mean Fold Macro F1</span>
+                    <strong>71.07%</strong>
+                </div>
+                <div class="metric-card">
+                    <span>Variance Retained</span>
+                    <strong>95%+</strong>
+                </div>
+            </div>
+
+            <div class="class-performance">
+                <h3>Class-wise F1 Scores</h3>
+
+                <div class="probability-row">
+                    <div class="probability-heading">
+                        <span>Other disease (non)</span>
+                        <strong>66%</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div class="performance-fill" style="width: 66%"></div>
+                    </div>
+                </div>
+
+                <div class="probability-row">
+                    <div class="probability-heading">
+                        <span>Flavescence dorée (oui)</span>
+                        <strong>68%</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div class="performance-fill" style="width: 68%"></div>
+                    </div>
+                </div>
+
+                <div class="probability-row">
+                    <div class="probability-heading">
+                        <span>Healthy (sain)</span>
+                        <strong>75%</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div class="performance-fill" style="width: 75%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="validation-note">
+                <h3>Validation Approach</h3>
+                <p>Leave-One-Plot-Out cross-validation evaluates the model across five vineyard plots. Each fold holds out one plot for testing and trains on the remaining plots.</p>
+                <p>Results are preliminary and should be interpreted with care because the dataset contains only 204 samples from five plots.</p>
+            </div>
+        </section>
 
         <section class="model-info">
             <h3>Model Information</h3>
