@@ -1,0 +1,39 @@
+TERRASPECTRA PCA LOGISTIC REGRESSION TUNING
+
+C=0.01, Macro F1=0.6597, Mean Fold F1=0.6721
+non F1=0.5972
+oui F1=0.6800
+sain F1=0.7018
+
+C=0.1, Macro F1=0.6930, Mean Fold F1=0.7032
+non F1=0.6447
+oui F1=0.6842
+sain F1=0.7500
+
+C=0.5, Macro F1=0.6928, Mean Fold F1=0.7041
+non F1=0.6536
+oui F1=0.6797
+sain F1=0.7451
+
+C=1.0, Macro F1=0.6981, Mean Fold F1=0.7107
+non F1=0.6579
+oui F1=0.6839
+sain F1=0.7525
+
+C=2.0, Macro F1=0.6981, Mean Fold F1=0.7107
+non F1=0.6579
+oui F1=0.6839
+sain F1=0.7525
+
+C=5.0, Macro F1=0.6981, Mean Fold F1=0.7107
+non F1=0.6579
+oui F1=0.6839
+sain F1=0.7525
+
+C=10.0, Macro F1=0.6981, Mean Fold F1=0.7107
+non F1=0.6579
+oui F1=0.6839
+sain F1=0.7525
+
+Best C: 1.0
+Best macro F1: 0.6981

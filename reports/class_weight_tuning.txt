@@ -1,0 +1,37 @@
+
+Configuration: balanced
+Mean fold F1: 0.7107
+Overall macro F1: 0.6981
+non F1: 0.6579
+oui F1: 0.6839
+sain F1: 0.7525
+
+Configuration: equal
+Mean fold F1: 0.7240
+Overall macro F1: 0.7101
+non F1: 0.6623
+oui F1: 0.6923
+sain F1: 0.7755
+
+Configuration: custom_1
+Mean fold F1: 0.7075
+Overall macro F1: 0.6937
+non F1: 0.6490
+oui F1: 0.6795
+sain F1: 0.7525
+
+Configuration: custom_2
+Mean fold F1: 0.7153
+Overall macro F1: 0.7033
+non F1: 0.6832
+oui F1: 0.6667
+sain F1: 0.7600
+
+Configuration: custom_3
+Mean fold F1: 0.7238
+Overall macro F1: 0.7115
+non F1: 0.7030
+oui F1: 0.6713
+sain F1: 0.7600
+
+Best configuration: custom_3
