@@ -1,0 +1,48 @@
+TERRASPECTRA - NESTED LOPO VALIDATION
+Inner LOPO tuning, outer LOPO evaluation
+
+Outer fold 1: Couffouleux
+Selected weights: custom_2
+Inner scores: {'balanced': 0.6429659946774255, 'equal': 0.6585246121527981, 'custom_1': 0.6532407440826098, 'custom_2': 0.6680793475081697, 'custom_3': 0.6662409055212654}
+Outer test macro F1: 0.6442
+
+Outer fold 2: DEVT
+Selected weights: custom_1
+Inner scores: {'balanced': 0.6479794443029737, 'equal': 0.6510605407664232, 'custom_1': 0.6536111026053555, 'custom_2': 0.6380128828125418, 'custom_3': 0.6166999481381588}
+Outer test macro F1: 0.6965
+
+Outer fold 3: LISLE SUR TARN
+Selected weights: custom_2
+Inner scores: {'balanced': 0.614703428890883, 'equal': 0.6039830004955262, 'custom_1': 0.611102514967982, 'custom_2': 0.6148263958495498, 'custom_3': 0.6094071879364995}
+Outer test macro F1: 0.9419
+
+Outer fold 4: Rabastens
+Selected weights: equal
+Inner scores: {'balanced': 0.6567784092655374, 'equal': 0.6636922739096652, 'custom_1': 0.6544110146284059, 'custom_2': 0.6588735363606645, 'custom_3': 0.6581382123489296}
+Outer test macro F1: 0.6145
+
+Outer fold 5: Terral
+Selected weights: equal
+Inner scores: {'balanced': 0.7077791862845695, 'equal': 0.7137041851355318, 'custom_1': 0.7089786812340644, 'custom_2': 0.707085852071325, 'custom_3': 0.7010047779544932}
+Outer test macro F1: 0.7413
+
+========== FINAL RESULTS ==========
+Outer fold scores: [0.6442349297442554, 0.6965352449223418, 0.941870882740448, 0.6144636015325671, 0.7412587412587412]
+Mean outer fold macro F1: 0.7277
+Overall macro F1: 0.7133
+Overall accuracy: 0.7059
+Confusion matrix:
+[[54 16 10]
+ [21 52  7]
+ [ 3  3 38]]
+Class-wise performance:
+                         precision    recall  f1-score   support
+
+    Other disease (non)       0.69      0.68      0.68        80
+Flavescence doree (oui)       0.73      0.65      0.69        80
+         Healthy (sain)       0.69      0.86      0.77        44
+
+               accuracy                           0.71       204
+              macro avg       0.71      0.73      0.71       204
+           weighted avg       0.71      0.71      0.70       204
+

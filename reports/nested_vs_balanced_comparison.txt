@@ -1,0 +1,48 @@
+TERRASPECTRA - NESTED TUNING COMPARISON
+Fixed balanced baseline vs nested class-weight selection
+
+Fold 1: Couffouleux
+Selected weights: custom_2
+Inner validation scores: {'balanced': 0.6429659946774255, 'equal': 0.6585246121527981, 'custom_1': 0.6532407440826098, 'custom_2': 0.6680793475081697, 'custom_3': 0.6662409055212654}
+Baseline macro F1: 0.6256
+Tuned macro F1: 0.6442
+Difference: +0.0187
+
+Fold 2: DEVT
+Selected weights: custom_1
+Inner validation scores: {'balanced': 0.6479794443029737, 'equal': 0.6510605407664232, 'custom_1': 0.6536111026053555, 'custom_2': 0.6380128828125418, 'custom_3': 0.6166999481381588}
+Baseline macro F1: 0.6965
+Tuned macro F1: 0.6965
+Difference: +0.0000
+
+Fold 3: LISLE SUR TARN
+Selected weights: custom_2
+Inner validation scores: {'balanced': 0.614703428890883, 'equal': 0.6039830004955262, 'custom_1': 0.611102514967982, 'custom_2': 0.6148263958495498, 'custom_3': 0.6094071879364995}
+Baseline macro F1: 0.9113
+Tuned macro F1: 0.9419
+Difference: +0.0306
+
+Fold 4: Rabastens
+Selected weights: equal
+Inner validation scores: {'balanced': 0.6567784092655374, 'equal': 0.6636922739096652, 'custom_1': 0.6544110146284059, 'custom_2': 0.6588735363606645, 'custom_3': 0.6581382123489296}
+Baseline macro F1: 0.6145
+Tuned macro F1: 0.6145
+Difference: +0.0000
+
+Fold 5: Terral
+Selected weights: equal
+Inner validation scores: {'balanced': 0.7077791862845695, 'equal': 0.7137041851355318, 'custom_1': 0.7089786812340644, 'custom_2': 0.707085852071325, 'custom_3': 0.7010047779544932}
+Baseline macro F1: 0.7056
+Tuned macro F1: 0.7413
+Difference: +0.0356
+
+========== FINAL COMPARISON ==========
+Baseline fold scores: [0.6255736337088027, 0.6965352449223418, 0.9112698412698412, 0.6144636015325671, 0.7056277056277057]
+Tuned fold scores: [0.6442349297442554, 0.6965352449223418, 0.941870882740448, 0.6144636015325671, 0.7412587412587412]
+Baseline mean fold macro F1: 0.7107
+Tuned mean fold macro F1: 0.7277
+Mean fold difference: +0.0170
+Baseline overall macro F1: 0.6981
+Tuned overall macro F1: 0.7133
+Baseline accuracy: 0.6912
+Tuned accuracy: 0.7059
