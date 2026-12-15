@@ -4,201 +4,342 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TerraSpectra | Grapevine Disease Classification</title>
+    <meta name="theme-color" content="#103d30">
+    <title>TerraSpectra | Vineyard Intelligence Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
-    <header class="header">
-        <div class="brand">
-            <div class="brand-icon">T</div>
-            <div>
-                <h1>TerraSpectra</h1>
-                <p>Hyperspectral Crop Disease Classification</p>
-            </div>
+<header class="topbar">
+    <a href="/" class="brand">
+        <div class="brand-symbol">T</div>
+        <div>
+            <h1>TerraSpectra<span>.</span></h1>
+            <p>THE VINEYARD INTELLIGENCE LAB</p>
         </div>
-        <span class="status">ML MODEL READY</span>
-    </header>
+    </a>
+    <nav class="navigation">
+        <a href="#overview">Overview</a>
+        <a href="#prediction">Analysis</a>
+        <a href="#evaluation">Model results</a>
+        <span class="system-status"><i></i> MODEL ONLINE</span>
+    </nav>
+</header>
 
-    <main class="container">
+<main>
 
-        <section class="hero">
-            <p class="eyebrow">MACHINE LEARNING DASHBOARD</p>
-            <h2>Grapevine Health Analysis</h2>
-            <p>Analyze hyperspectral measurements using a trained PCA and Logistic Regression classification model.</p>
-        </section>
+<section class="hero" id="overview">
+    <div class="hero-content">
+        <span class="hero-label">HYPERSPECTRAL RESEARCH / 2026</span>
+        <h2>Beyond what<br>the <em>eye can see.</em></h2>
+        <p>
+            Exploring grapevine health through hyperspectral data
+            and machine learning. Turning complex spectral patterns
+            into meaningful classification insights.
+        </p>
+        <div class="hero-actions">
+            <a href="#prediction" class="primary-link">Explore analysis <span>→</span></a>
+            <a href="#evaluation" class="secondary-link">View research results</a>
+        </div>
+        <div class="hero-stats">
+            <div><strong>204</strong><span>Spectral features</span></div>
+            <div><strong>03</strong><span>Classification classes</span></div>
+            <div><strong>05</strong><span>Vineyard plots</span></div>
+        </div>
+    </div>
 
-        <section class="upload-card">
-            <div class="section-heading">
-                <span class="step">01</span>
-                <div>
-                    <h3>Upload Spectral Data</h3>
-                    <p>Upload a CSV containing 204 spectral band measurements.</p>
-                </div>
+    <div class="hero-visual">
+        <img class="vineyard-image"
+             src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1200&q=85"
+             alt="Vineyard landscape">
+        <div class="image-shade"></div>
+        <div class="scan-ring ring-one"></div>
+        <div class="scan-ring ring-two"></div>
+        <div class="scan-core">
+            <span>✳</span>
+            <strong>TS / 01</strong>
+            <small>SPECTRAL LAB</small>
+        </div>
+        <div class="visual-chip chip-top">
+            <span>MODEL PIPELINE</span>
+            <strong>PCA + Logistic Regression</strong>
+        </div>
+        <div class="visual-chip chip-bottom">
+            <span>INPUT DIMENSION</span>
+            <strong>204 features</strong>
+        </div>
+    </div>
+</section>
+
+<div class="research-strip">
+    <span>RESEARCH FOCUS</span>
+    <strong>HYPERSPECTRAL DATA</strong>
+    <i></i>
+    <strong>GRAPEVINE CLASSIFICATION</strong>
+    <i></i>
+    <strong>MACHINE LEARNING</strong>
+</div>
+
+<div class="page-content">
+
+<section class="spectral-showcase">
+    <div class="showcase-heading">
+        <span class="section-kicker">RESEARCH SIGNATURE / 01</span>
+        <h2>Reading the invisible signals.</h2>
+        <p>Visualising the spectral feature groups and vineyard data behind the classification research.</p>
+    </div>
+
+    <div class="showcase-grid">
+        <div class="leaf-visual-card">
+            <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=1000&q=85"
+                 alt="Green grape leaves in a vineyard">
+            <div class="leaf-overlay">
+                <span>FIELD OBSERVATION</span>
+                <h3>Grapevine health research</h3>
+                <p>Hyperspectral measurements · 204 input features</p>
             </div>
+            <div class="spectral-orbit"></div>
+        </div>
 
-            <form method="POST" enctype="multipart/form-data">
-                <label for="spectral_file" class="upload-area">
-                    <span class="upload-icon">↑</span>
-                    <strong>Choose your CSV file</strong>
-                    <span id="file-name">Select a CSV file from your computer</span>
-                    <input type="file" name="spectral_file" id="spectral_file" accept=".csv" required>
-                </label>
+        <div class="feature-panel">
+            <span class="mini-label">FEATURE IMPORTANCE</span>
+            <h3>Where the signal matters</h3>
+            <p>Top grouped feature contributions from model analysis.</p>
 
-                <button type="submit" class="predict-button">
-                    Analyze Sample <span>→</span>
-                </button>
-            </form>
-
-            <p class="note">Expected input: one header row followed by at least one sample row containing 204 numeric spectral values.</p>
-        </section>
-
-        {% if error %}
-        <section class="error-card">
-            <h3>Unable to process sample</h3>
-            <p>{{ error }}</p>
-        </section>
-        {% endif %}
-
-        {% if prediction %}
-        <section class="result-card">
-            <p class="eyebrow">02 · PREDICTION RESULT</p>
-            <h3>Classification Complete</h3>
-
-            <div class="prediction">
-                <div>
-                    <span class="result-label">Predicted class</span>
-                    <h2>{{ prediction.class_name }}</h2>
-                    <p>Class code: {{ prediction.class_code }}</p>
-                </div>
-                <div class="confidence">
-                    <strong>{{ prediction.confidence }}%</strong>
-                    <span>Model confidence</span>
-                </div>
+            <div class="spectral-line">
+                <div><span>Var109–118</span><strong>0.086618</strong></div>
+                <div class="signal-track"><i style="width:100%"></i></div>
             </div>
-
-            <h4>Class Probability Breakdown</h4>
-
-            {% for item in prediction.probabilities %}
-            <div class="probability-row">
-                <div class="probability-heading">
-                    <span>{{ item.name }}</span>
-                    <strong>{{ item.value }}%</strong>
-                </div>
-                <div class="progress-track">
-                    <div class="progress-fill" style="width: {{ item.value }}%"></div>
-                </div>
+            <div class="spectral-line">
+                <div><span>Var99–108</span><strong>0.025732</strong></div>
+                <div class="signal-track"><i style="width:29.7%"></i></div>
             </div>
-            {% endfor %}
-
-            <p class="disclaimer">This is an experimental model prediction based on the uploaded spectral measurements. It is not a confirmed agricultural diagnosis.</p>
-        </section>
-        {% endif %}
-
-        <section class="performance-section">
-            <p class="eyebrow">03 · MODEL EVALUATION</p>
-            <h2>Model Performance</h2>
-            <p class="performance-intro">Evaluation results for PCA + Logistic Regression using Leave-One-Plot-Out cross-validation.</p>
-
-            <div class="metric-grid">
-                <div class="metric-card">
-                    <span>Overall Accuracy</span>
-                    <strong>69.12%</strong>
-                </div>
-                <div class="metric-card">
-                    <span>Overall Macro F1</span>
-                    <strong>69.81%</strong>
-                </div>
-                <div class="metric-card">
-                    <span>Mean Fold Macro F1</span>
-                    <strong>71.07%</strong>
-                </div>
-                <div class="metric-card">
-                    <span>Variance Retained</span>
-                    <strong>95%+</strong>
-                </div>
+            <div class="spectral-line">
+                <div><span>Var89–98</span><strong>0.008913</strong></div>
+                <div class="signal-track"><i style="width:10.3%"></i></div>
             </div>
+            <small>Grouped feature importance values, not wavelength measurements.</small>
+        </div>
+    </div>
+</section>
 
-            <div class="class-performance">
-                <h3>Class-wise F1 Scores</h3>
+<section class="field-section">
+    <div class="section-intro">
+        <div>
+            <span class="section-kicker">FIELD ATLAS / 02</span>
+            <h2>Five vineyard plots. One research dataset.</h2>
+            <p>Distribution of 204 aggregated grapevine samples.</p>
+        </div>
+        <span class="section-index">DATASET OVERVIEW</span>
+    </div>
 
-                <div class="probability-row">
-                    <div class="probability-heading">
-                        <span>Other disease (non)</span>
-                        <strong>66%</strong>
-                    </div>
-                    <div class="progress-track">
-                        <div class="performance-fill" style="width: 66%"></div>
-                    </div>
-                </div>
+    <div class="plot-grid">
+        <div class="plot-card"><span>01</span><strong>50</strong><p>Couffouleux</p><div class="plot-bar"><i style="width:100%"></i></div></div>
+        <div class="plot-card"><span>02</span><strong>50</strong><p>DEVT</p><div class="plot-bar"><i style="width:100%"></i></div></div>
+        <div class="plot-card"><span>03</span><strong>35</strong><p>Lisle-sur-Tarn</p><div class="plot-bar"><i style="width:70%"></i></div></div>
+        <div class="plot-card"><span>04</span><strong>46</strong><p>Rabastens</p><div class="plot-bar"><i style="width:92%"></i></div></div>
+        <div class="plot-card"><span>05</span><strong>23</strong><p>Terral</p><div class="plot-bar"><i style="width:46%"></i></div></div>
+    </div>
+    <div class="dataset-total"><strong>204</strong><span>AGGREGATED SAMPLES ACROSS FIVE PLOTS</span></div>
+</section>
 
-                <div class="probability-row">
-                    <div class="probability-heading">
-                        <span>Flavescence dorée (oui)</span>
-                        <strong>68%</strong>
-                    </div>
-                    <div class="progress-track">
-                        <div class="performance-fill" style="width: 68%"></div>
-                    </div>
-                </div>
+<section class="section-intro" id="prediction">
+    <div>
+        <span class="section-kicker">03 / SAMPLE ANALYSIS</span>
+        <h2>Enter the analysis workspace.</h2>
+        <p>Upload spectral measurements to generate a machine-learning classification.</p>
+    </div>
+    <span class="section-index">PREDICTION LAB</span>
+</section>
 
-                <div class="probability-row">
-                    <div class="probability-heading">
-                        <span>Healthy (sain)</span>
-                        <strong>75%</strong>
-                    </div>
-                    <div class="progress-track">
-                        <div class="performance-fill" style="width: 75%"></div>
-                    </div>
-                </div>
+<section class="upload-panel">
+    <div class="upload-information">
+        <div class="panel-icon">↗</div>
+        <span class="mini-label">CLASSIFICATION WORKSPACE</span>
+        <h3>Analyse a spectral sample.</h3>
+        <p>Submit a CSV containing the numerical spectral measurements required by the trained model.</p>
+        <ul>
+            <li>204 spectral input features</li>
+            <li>CSV format supported</li>
+            <li>Numeric measurements required</li>
+            <li>First sample row is analysed</li>
+        </ul>
+    </div>
+
+    <div class="upload-workspace">
+        <form method="POST" enctype="multipart/form-data">
+            <label for="spectral_file" class="drop-zone">
+                <span class="upload-cloud">↑</span>
+                <strong>Bring your spectral data</strong>
+                <span id="file-name">Choose a CSV file from your computer</span>
+                <input type="file" name="spectral_file" id="spectral_file" accept=".csv" required>
+                <span class="browse-label">SELECT CSV FILE</span>
+            </label>
+            <button type="submit" class="analyze-button">Run classification <span>→</span></button>
+        </form>
+        <p class="upload-footnote">The current application analyses the first sample row in the uploaded CSV.</p>
+    </div>
+</section>
+
+{% if error %}
+<section class="error-panel">
+    <strong>Analysis could not be completed</strong>
+    <p>{{ error }}</p>
+</section>
+{% endif %}
+
+{% if prediction %}
+<section class="prediction-panel">
+    <div class="section-intro">
+        <div>
+            <span class="section-kicker">04 / CLASSIFICATION OUTPUT</span>
+            <h2>Your sample analysis.</h2>
+            <p>Result generated from the uploaded spectral measurements.</p>
+        </div>
+        <span class="result-status">ANALYSIS COMPLETE</span>
+    </div>
+
+    <div class="prediction-main">
+        <div>
+            <span class="result-caption">PREDICTED GRAPEVINE CLASS</span>
+            <h3>{{ prediction.class_name }}</h3>
+            <p>Class identifier: {{ prediction.class_code }}</p>
+        </div>
+        <div class="confidence-display">
+            <strong>{{ prediction.confidence }}<small>%</small></strong>
+            <span>Prediction confidence</span>
+        </div>
+    </div>
+
+    <div class="probability-panel">
+        <h4>Class probability distribution</h4>
+        {% for item in prediction.probabilities %}
+        <div class="probability-row">
+            <div class="probability-heading"><span>{{ item.name }}</span><strong>{{ item.value }}%</strong></div>
+            <div class="progress-track"><div class="progress-fill" style="width: {{ item.value }}%"></div></div>
+        </div>
+        {% endfor %}
+    </div>
+    <p class="disclaimer">Experimental machine-learning output. This result is not a confirmed agricultural diagnosis.</p>
+</section>
+{% endif %}
+
+<section id="evaluation">
+    <div class="section-intro">
+        <div>
+            <span class="section-kicker">05 / PERFORMANCE INTELLIGENCE</span>
+            <h2>Measuring model performance.</h2>
+            <p>Plot-based validation across the five vineyard locations.</p>
+        </div>
+        <span class="section-index">MODEL EVALUATION</span>
+    </div>
+
+    <div class="evaluation-panel">
+        <div class="evaluation-title">
+            <div>
+                <span class="mini-label">REFERENCE EXPERIMENT</span>
+                <h3>Fixed baseline model</h3>
+                <p>PCA + Logistic Regression · Balanced class weights</p>
             </div>
+            <span class="tag">BASELINE</span>
+        </div>
+        <div class="metric-grid">
+            <div class="metric-card"><span>Accuracy</span><strong>69.12<small>%</small></strong><p>Overall prediction accuracy</p></div>
+            <div class="metric-card"><span>Overall Macro F1</span><strong>69.81<small>%</small></strong><p>Class-balanced performance</p></div>
+            <div class="metric-card"><span>Mean Fold F1</span><strong>71.07<small>%</small></strong><p>Average across five plots</p></div>
+            <div class="metric-card"><span>Variance Retained</span><strong>95<small>%+</small></strong><p>PCA dimensionality reduction</p></div>
+        </div>
+    </div>
 
-            <div class="validation-note">
-                <h3>Validation Approach</h3>
-                <p>Leave-One-Plot-Out cross-validation evaluates the model across five vineyard plots. Each fold holds out one plot for testing and trains on the remaining plots.</p>
-                <p>Results are preliminary and should be interpreted with care because the dataset contains only 204 samples from five plots.</p>
+    <div class="evaluation-panel nested-panel">
+        <div class="evaluation-title">
+            <div>
+                <span class="mini-label">MODEL SELECTION EXPERIMENT</span>
+                <h3>Nested LOPO validation</h3>
+                <p>Inner plot-based tuning · Independent outer-fold evaluation</p>
             </div>
-        </section>
+            <span class="tag tag-blue">NESTED LOPO</span>
+        </div>
+        <div class="metric-grid">
+            <div class="metric-card featured"><span>Accuracy</span><strong>70.59<small>%</small></strong><p>Outer-fold predictions</p></div>
+            <div class="metric-card featured"><span>Overall Macro F1</span><strong>71.33<small>%</small></strong><p>All outer-fold predictions</p></div>
+            <div class="metric-card featured"><span>Mean Outer Fold F1</span><strong>72.77<small>%</small></strong><p>Average of five outer folds</p></div>
+            <div class="metric-card featured"><span>Evaluated Samples</span><strong>204</strong><p>Five vineyard plots</p></div>
+        </div>
 
-        <section class="model-info">
-            <h3>Model Information</h3>
-            <div class="info-grid">
-                <div>
-                    <span>Algorithm</span>
-                    <strong>Logistic Regression</strong>
-                </div>
-                <div>
-                    <span>Dimensionality Reduction</span>
-                    <strong>PCA (95% variance)</strong>
-                </div>
-                <div>
-                    <span>Input Features</span>
-                    <strong>204 spectral bands</strong>
-                </div>
-                <div>
-                    <span>Output Classes</span>
-                    <strong>3 grapevine classes</strong>
-                </div>
-            </div>
-        </section>
+        <div class="class-results">
+            <div class="subsection-heading"><h4>Class-wise performance</h4><span>F1 SCORE</span></div>
+            <div class="class-row"><div><span>Other disease <small>(non)</small></span><strong>68%</strong></div><div class="progress-track"><div class="performance-fill" style="width:68%"></div></div></div>
+            <div class="class-row"><div><span>Flavescence dorée <small>(oui)</small></span><strong>69%</strong></div><div class="progress-track"><div class="performance-fill" style="width:69%"></div></div></div>
+            <div class="class-row"><div><span>Healthy <small>(sain)</small></span><strong>77%</strong></div><div class="progress-track"><div class="performance-fill" style="width:77%"></div></div></div>
+        </div>
+    </div>
 
-    </main>
+    <div class="comparison-panel">
+        <div class="comparison-heading">
+            <div><span class="mini-label">EXPERIMENTAL COMPARISON</span><h3>Baseline vs nested validation</h3><p>Both procedures use the same five vineyard plots.</p></div>
+            <div class="improvement-indicator"><strong>+1.70</strong><span>Mean Macro F1<br>percentage points</span></div>
+        </div>
+        <div class="comparison-table-wrap">
+            <table>
+                <thead><tr><th>Evaluation metric</th><th>Baseline</th><th>Nested LOPO</th></tr></thead>
+                <tbody>
+                    <tr><td>Accuracy</td><td>69.12%</td><td>70.59%</td></tr>
+                    <tr><td>Overall Macro F1</td><td>69.81%</td><td>71.33%</td></tr>
+                    <tr><td>Mean Fold Macro F1</td><td>71.07%</td><td>72.77%</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-    <footer>
-        <p>TerraSpectra · Hyperspectral Crop Disease Classification</p>
-        <span>Machine Learning Project</span>
-    </footer>
+    <div class="methodology-panel">
+        <span class="mini-label">VALIDATION METHODOLOGY</span>
+        <h3>Testing generalisation across vineyard plots.</h3>
+        <p>Nested Leave-One-Plot-Out validation uses inner validation to select class weights using four plots, while the fifth plot remains held out for outer evaluation. This process is repeated across all five plots.</p>
+        <div class="methodology-stats">
+            <div><strong>5</strong><span>Outer folds</span></div>
+            <div><strong>4</strong><span>Training plots per outer fold</span></div>
+            <div><strong>204</strong><span>Total samples</span></div>
+        </div>
+        <p class="methodology-warning">Results are preliminary and based on a small dataset of 204 aggregated samples. Nested validation evaluates the model-selection procedure; the currently deployed prediction model remains the original PCA + Logistic Regression model and has not been replaced.</p>
+    </div>
+</section>
 
-    <script>
-        const fileInput = document.getElementById("spectral_file");
-        const fileName = document.getElementById("file-name");
+<section class="details-section">
+    <div class="section-intro">
+        <div><span class="section-kicker">06 / TECHNICAL SPECIFICATIONS</span><h2>Inside the intelligence.</h2><p>The components powering the TerraSpectra research pipeline.</p></div>
+    </div>
+    <div class="details-grid">
+        <div class="detail-card"><span>01 · CLASSIFIER</span><strong>Logistic Regression</strong><p>Multiclass classification algorithm</p></div>
+        <div class="detail-card"><span>02 · DIMENSIONALITY REDUCTION</span><strong>Principal Component Analysis</strong><p>95% variance retention target</p></div>
+        <div class="detail-card"><span>03 · INPUT</span><strong>204 Spectral Features</strong><p>Hyperspectral measurements</p></div>
+        <div class="detail-card"><span>04 · OUTPUT</span><strong>Three Grapevine Classes</strong><p>non · oui · sain</p></div>
+    </div>
+</section>
 
-        fileInput.addEventListener("change", function () {
-            fileName.textContent = this.files.length
-                ? this.files[0].name
-                : "Select a CSV file from your computer";
-        });
-    </script>
+</div>
+</main>
 
+<footer class="footer">
+    <a href="/" class="footer-brand">TerraSpectra<span>.</span></a>
+    <p>Hyperspectral intelligence for grapevine health classification.</p>
+    <span>RESEARCH PROJECT · 2026</span>
+</footer>
+
+<script>
+const fileInput = document.getElementById("spectral_file");
+const fileName = document.getElementById("file-name");
+
+if (fileInput && fileName) {
+    fileInput.addEventListener("change", function () {
+        fileName.textContent = this.files.length
+            ? this.files[0].name
+            : "Choose a CSV file from your computer";
+    });
+}
+</script>
 </body>
 </html>
