@@ -1,0 +1,235 @@
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | TerraSpectra</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #edf1e9;
+            color: #263b2e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+        .container {
+            width: 100%;
+            max-width: 850px;
+            background: white;
+            padding: 45px;
+            border-radius: 18px;
+            box-shadow: 0 12px 40px #263b2e12;
+        }
+        .eyebrow {
+            color: #9a7954;
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+        h1 { font-size: 34px; margin: 15px 0 10px; }
+        .intro { color: #718074; line-height: 1.7; margin-bottom: 30px; }
+        .options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .option {
+            border: 1px solid #dce4da;
+            border-radius: 13px;
+            padding: 22px 17px;
+            cursor: pointer;
+            transition: .2s;
+        }
+        .option:hover {
+            border-color: #54775b;
+            background: #f5f8f3;
+        }
+        .option input { accent-color: #486b50; }
+        .option .symbol { font-size: 30px; margin-bottom: 15px; }
+        .option h3 { font-size: 16px; margin: 0 0 10px; }
+        .option p { color: #7b887e; font-size: 13px; line-height: 1.6; }
+        .option:has(input:checked) {
+            border: 2px solid #54775b;
+            background: #f1f6ef;
+        }
+        button {
+            width: 100%;
+            margin-top: 28px;
+            padding: 15px;
+            border: 0;
+            border-radius: 8px;
+            background: #354f3b;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        button:hover { background: #263b2e; }
+        @media(max-width: 650px) {
+            .container { padding: 25px; }
+            .options { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <div class="eyebrow">TERRASPECTRA / USER PROFILE</div>
+        <h1>How will you use TerraSpectra?</h1>
+        <p class="intro">
+            Help us understand your data collection method so we can
+            provide the appropriate analysis experience.
+        </p>
+
+        <form method="POST">
+            <div class="options">
+                <label class="option">
+                    <div class="symbol">🏡</div>
+                    <input type="radio" name="user_type" value="personal" required>
+                    <h3>Personal / Home User</h3>
+                    <p>I want to check individual plants and leaves at home.</p>
+                </label>
+
+                <label class="option">
+                    <div class="symbol">🚁</div>
+                    <input type="radio" name="user_type" value="drone" required>
+                    <h3>Drone Data Collector</h3>
+                    <p>I collect field data using drone-based multispectral or hyperspectral imaging.</p>
+                </label>
+
+                <label class="option">
+                    <div class="symbol">🌿</div>
+                    <input type="radio" name="user_type" value="single_image" required>
+                    <h3>Single Image Collector</h3>
+                    <p>I capture individual plant or leaf images for analysis.</p>
+                </label>
+            </div>
+
+            <button type="submit">Continue to TerraSpectra →</button>
+        </form>
+    </main>
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | TerraSpectra</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #edf1e9;
+            color: #263b2e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+        }
+        .container {
+            width: 100%;
+            max-width: 760px;
+            background: white;
+            padding: 45px;
+            border-radius: 18px;
+            box-shadow: 0 12px 40px #263b2e12;
+        }
+        .eyebrow {
+            color: #9a7954;
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+        h1 { font-size: 34px; margin: 15px 0 10px; }
+        .intro { color: #718074; line-height: 1.7; margin-bottom: 30px; }
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+        .option {
+            border: 1px solid #dce4da;
+            border-radius: 13px;
+            padding: 25px;
+            cursor: pointer;
+            transition: .2s;
+        }
+        .option:hover {
+            border-color: #54775b;
+            background: #f5f8f3;
+        }
+        .option input { accent-color: #486b50; }
+        .symbol { font-size: 34px; margin-bottom: 15px; }
+        .option h3 { font-size: 18px; margin: 0 0 10px; }
+        .option p { color: #7b887e; font-size: 13px; line-height: 1.7; }
+        .option:has(input:checked) {
+            border: 2px solid #54775b;
+            background: #f1f6ef;
+        }
+        button {
+            width: 100%;
+            margin-top: 28px;
+            padding: 15px;
+            border: 0;
+            border-radius: 8px;
+            background: #354f3b;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        button:hover { background: #263b2e; }
+        @media(max-width: 650px) {
+            .container { padding: 25px; }
+            .options { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <div class="eyebrow">TERRASPECTRA / USER PROFILE</div>
+        <h1>How will you use TerraSpectra?</h1>
+        <p class="intro">
+            Choose the option that best describes your agricultural
+            monitoring needs.
+        </p>
+
+        <form method="POST">
+            <div class="options">
+                <label class="option">
+                    <div class="symbol">🏡</div>
+                    <input type="radio" name="user_type" value="personal" required>
+                    <h3>Personal / Home Use</h3>
+                    <p>
+                        For individuals who want to monitor plants,
+                        check grapevine health and upload individual
+                        leaf images.
+                    </p>
+                </label>
+
+                <label class="option">
+                    <div class="symbol">🌳</div>
+                    <input type="radio" name="user_type" value="large_farm" required>
+                    <h3>Large Farm / Land Use</h3>
+                    <p>
+                        For vineyard owners, farmers and researchers
+                        monitoring larger agricultural areas using
+                        field data and multispectral datasets.
+                    </p>
+                </label>
+            </div>
+
+            <button type="submit">Continue to TerraSpectra →</button>
+        </form>
+    </main>
+</body>
+</html>

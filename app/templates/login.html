@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | TerraSpectra</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #354a3c;
+        }
+        .login-card {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            padding: 42px;
+            border-radius: 16px;
+        }
+        .brand {
+            color: #9a7954;
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+        h1 { color: #304636; margin: 25px 0 8px; }
+        .subtitle { color: #7a887e; font-size: 14px; margin-bottom: 28px; }
+        label { display: block; margin: 17px 0 8px; font-size: 13px; }
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d9e0d8;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+        input:focus { outline: 2px solid #a5b9a5; }
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 7px;
+            background: #354f3b;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .bottom { text-align: center; margin-top: 23px; font-size: 13px; color: #788579; }
+        a { color: #456d4e; font-weight: bold; text-decoration: none; }
+        .message { color: #a23c36; font-size: 13px; margin-top: 12px; }
+        .success { color: #347044; }
+    </style>
+</head>
+<body>
+    <main class="login-card">
+        <div class="brand">TERRASPECTRA</div>
+        <h1>Welcome back.</h1>
+        <p class="subtitle">Sign in to continue to Vineyard Intelligence.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="message {{ 'success' if category == 'success' else '' }}">
+                    {{ message }}
+                </p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <label for="username">Username</label>
+            <input id="username" type="text" name="username"
+                   placeholder="Enter your username" required>
+
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit">Sign In →</button>
+        </form>
+
+        <div class="bottom">
+            New to TerraSpectra?
+            <a href="{{ url_for('signup') }}">Create an account</a>
+        </div>
+    </main>
+</body>
+</html>
