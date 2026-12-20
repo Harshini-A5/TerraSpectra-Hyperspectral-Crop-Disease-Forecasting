@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaf Analysis Report | TerraSpectra</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        :root {
+            --paper: #f3f1e9;
+            --white: #fffefa;
+            --ink: #202923;
+            --muted: #777d73;
+            --green: #344b3d;
+            --green-light: #718b70;
+            --copper: #bd7951;
+            --line: #deded3;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: "DM Sans", sans-serif;
+            margin: 0;
+        }
+
+        .result-page {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 55px 28px 70px;
+        }
+
+        .result-topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 42px;
+        }
+
+        .brand {
+            color: var(--green);
+            font-weight: 800;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        .report-label {
+            color: var(--copper);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .result-header {
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            color: var(--copper);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .result-header h1 {
+            color: var(--green);
+            font-family: "Manrope", sans-serif;
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1.15;
+            margin: 0 0 14px;
+        }
+
+        .result-header p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .report-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
+        .meta-item {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 10px 15px;
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .report-card {
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 8px 30px rgba(32, 41, 35, 0.04);
+        }
+
+        .report-content {
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+            color: var(--ink);
+            font-size: 14px;
+        }
+
+        .report-content h1,
+        .report-content h2,
+        .report-content h3 {
+            color: var(--green);
+            font-family: "Manrope", sans-serif;
+            line-height: 1.4;
+            margin: 28px 0 12px;
+        }
+
+        .report-content h1 {
+            font-size: 24px;
+            margin-top: 0;
+        }
+
+        .report-content h2 {
+            font-size: 21px;
+        }
+
+        .report-content h3 {
+            font-size: 17px;
+            padding-left: 13px;
+            border-left: 3px solid var(--copper);
+        }
+
+        .report-content p {
+            margin: 10px 0 17px;
+        }
+
+        .report-content strong {
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        .report-content em {
+            color: var(--muted);
+        }
+
+        .report-content ul {
+            padding-left: 24px;
+            margin: 10px 0 20px;
+        }
+
+        .report-content li {
+            padding-left: 5px;
+            margin-bottom: 10px;
+        }
+
+        .report-content li::marker {
+            color: var(--copper);
+        }
+
+        .report-content hr {
+            border: 0;
+            border-top: 1px solid var(--line);
+            margin: 25px 0;
+        }
+
+        .notice {
+            margin-top: 24px;
+            padding: 22px 25px;
+            border-left: 4px solid var(--copper);
+            border-radius: 0 10px 10px 0;
+            background: #ebe9df;
+            line-height: 1.7;
+            font-size: 13px;
+        }
+
+        .notice strong {
+            color: var(--green);
+        }
+
+        .result-actions {
+            margin-top: 32px;
+            display: flex;
+            gap: 13px;
+            flex-wrap: wrap;
+        }
+
+        .result-actions a {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .primary-action {
+            background: var(--green);
+            color: white;
+        }
+
+        .primary-action:hover {
+            background: #263a2e;
+        }
+
+        .secondary-action {
+            border: 1px solid var(--line);
+            color: var(--green);
+            background: var(--white);
+        }
+
+        .secondary-action:hover {
+            border-color: var(--copper);
+        }
+
+        .footer-note {
+            margin-top: 42px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 650px) {
+            .result-page {
+                padding: 30px 16px 45px;
+            }
+
+            .report-card {
+                padding: 22px 18px;
+            }
+
+            .result-topline {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="result-page">
+
+    <div class="result-topline">
+        <div class="brand">TERRASPECTRA</div>
+        <div class="report-label">PERSONAL VINEYARD INTELLIGENCE</div>
+    </div>
+
+    <header class="result-header">
+        <div class="eyebrow">Visual Inspection / Analysis Complete</div>
+
+        <h1>Leaf Analysis Report</h1>
+
+        <p>
+            AI-assisted visual observations and recommended care
+            measures for your uploaded grapevine photographs.
+        </p>
+
+        <div class="report-meta">
+            <div class="meta-item">
+                {{ image_count }} Photograph(s) Analysed
+            </div>
+            <div class="meta-item">
+                Personal Analysis
+            </div>
+            <div class="meta-item">
+                AI-Assisted Assessment
+            </div>
+        </div>
+    </header>
+
+    <section class="report-card">
+        <div class="report-content" id="formattedReport"></div>
+    </section>
+
+    <section class="notice">
+        <strong>Important Agricultural Notice</strong>
+        <p>
+            This is an AI-assisted visual assessment, not a confirmed
+            plant disease diagnosis. Similar symptoms can result from
+            different diseases, nutrient deficiencies or environmental
+            stress. Consult an agricultural expert or plant pathology
+            laboratory before applying treatments.
+        </p>
+    </section>
+
+    <div class="result-actions">
+        <a href="{{ url_for('index') }}" class="primary-action">
+            Back to Dashboard →
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="secondary-action">
+            Logout
+        </a>
+    </div>
+
+    <footer class="footer-note">
+        TERRASPECTRA · VINEYARD INTELLIGENCE · PERSONAL ANALYSIS REPORT
+    </footer>
+
+</main>
+
+<script>
+    const reportText = {{ report | tojson }};
+
+    function escapeHTML(text) {
+        return text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function formatInline(text) {
+        return escapeHTML(text)
+            .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+            .replace(/\*(.*?)\*/g, "<em>$1</em>");
+    }
+
+    function formatReport(text) {
+        const lines = text.replace(/\r/g, "").split("\n");
+        let html = "";
+        let paragraph = [];
+        let inList = false;
+
+        function closeParagraph() {
+            if (paragraph.length) {
+                html += "<p>" +
+                    paragraph.map(formatInline).join(" ") +
+                    "</p>";
+                paragraph = [];
+            }
+        }
+
+        function closeList() {
+            if (inList) {
+                html += "</ul>";
+                inList = false;
+            }
+        }
+
+        for (const originalLine of lines) {
+            const line = originalLine.trim();
+
+            if (!line) {
+                closeParagraph();
+                closeList();
+                continue;
+            }
+
+            if (/^---+$/.test(line)) {
+                closeParagraph();
+                closeList();
+                html += "<hr>";
+                continue;
+            }
+
+            const heading = line.match(/^(#{1,3})\s+(.+)$/);
+
+            if (heading) {
+                closeParagraph();
+                closeList();
+
+                const level = heading[1].length;
+                html += `<h${level}>${formatInline(heading[2])}</h${level}>`;
+                continue;
+            }
+
+            const bullet = line.match(/^[-*]\s+(.+)$/);
+
+            if (bullet) {
+                closeParagraph();
+
+                if (!inList) {
+                    html += "<ul>";
+                    inList = true;
+                }
+
+                html += `<li>${formatInline(bullet[1])}</li>`;
+                continue;
+            }
+
+            closeList();
+            paragraph.push(line);
+        }
+
+        closeParagraph();
+        closeList();
+
+        return html;
+    }
+
+    document.getElementById("formattedReport").innerHTML =
+        formatReport(reportText);
+</script>
+
+</body>
+</html>
