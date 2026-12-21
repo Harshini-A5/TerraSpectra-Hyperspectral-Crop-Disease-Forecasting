@@ -1,345 +1,821 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#103d30">
-    <title>TerraSpectra | Vineyard Intelligence Lab</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TerraSpectra | Vineyard Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
+<div class="app">
 
-<header class="topbar">
-    <a href="/" class="brand">
-        <div class="brand-symbol">T</div>
-        <div>
-            <h1>TerraSpectra<span>.</span></h1>
-            <p>THE VINEYARD INTELLIGENCE LAB</p>
-        </div>
+  <header class="topbar">
+    <a href="#" class="brand" data-page="welcome">
+      <span class="brand-icon">T.</span>
+      <span>TERRA<span class="brand-light">SPECTRA</span><small>VINEYARD INTELLIGENCE</small></span>
     </a>
-    <nav class="navigation">
-        <a href="#overview">Overview</a>
-        <a href="#prediction">Analysis</a>
-        <a href="#evaluation">Model results</a>
-        <span class="system-status"><i></i> MODEL ONLINE</span>
+
+    <nav class="navigation" id="navigation">
+      <button class="nav-item active" data-page="welcome">Welcome <small>01</small></button>
+      <button class="nav-item" data-page="analyze">Analyse Sample <small>02</small></button>
+      <button class="nav-item" data-page="results">Results &amp; Action Plan <small>03</small></button>
     </nav>
-</header>
 
-<main>
+    <div class="model-status"><span></span> MODEL ONLINE</div>
+    <button class="mobile-menu" id="mobileMenu">☰</button>
+  </header>
 
-<section class="hero" id="overview">
-    <div class="hero-content">
-        <span class="hero-label">HYPERSPECTRAL RESEARCH / 2026</span>
-        <h2>Beyond what<br>the <em>eye can see.</em></h2>
+  <main>
+
+    <!-- WELCOME PAGE -->
+    <section class="page active" id="page-welcome">
+
+      <div class="hero">
+        <div class="hero-photo"></div>
+      </div>
+
+      <div class="intro">
+        <span class="eyebrow">WELCOME TO TERRASPECTRA</span>
         <p>
-            Exploring grapevine health through hyperspectral data
-            and machine learning. Turning complex spectral patterns
-            into meaningful classification insights.
+          Understand grapevine health through guided sample analysis.
+          Choose your analysis workflow and review the findings with
+          practical next steps.
         </p>
-        <div class="hero-actions">
-            <a href="#prediction" class="primary-link">Explore analysis <span>→</span></a>
-            <a href="#evaluation" class="secondary-link">View research results</a>
+
+        <div class="intro-number">
+          <strong>01</strong>
+          <span>UPLOAD<br>A SAMPLE</span>
         </div>
-        <div class="hero-stats">
-            <div><strong>204</strong><span>Spectral features</span></div>
-            <div><strong>03</strong><span>Classification classes</span></div>
-            <div><strong>05</strong><span>Vineyard plots</span></div>
-        </div>
-    </div>
+      </div>
 
-    <div class="hero-visual">
-        <img class="vineyard-image"
-             src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1200&q=85"
-             alt="Vineyard landscape">
-        <div class="image-shade"></div>
-        <div class="scan-ring ring-one"></div>
-        <div class="scan-ring ring-two"></div>
-        <div class="scan-core">
-            <span>✳</span>
-            <strong>TS / 01</strong>
-            <small>SPECTRAL LAB</small>
-        </div>
-        <div class="visual-chip chip-top">
-            <span>MODEL PIPELINE</span>
-            <strong>PCA + Logistic Regression</strong>
-        </div>
-        <div class="visual-chip chip-bottom">
-            <span>INPUT DIMENSION</span>
-            <strong>204 features</strong>
-        </div>
-    </div>
-</section>
-
-<div class="research-strip">
-    <span>RESEARCH FOCUS</span>
-    <strong>HYPERSPECTRAL DATA</strong>
-    <i></i>
-    <strong>GRAPEVINE CLASSIFICATION</strong>
-    <i></i>
-    <strong>MACHINE LEARNING</strong>
-</div>
-
-<div class="page-content">
-
-<section class="spectral-showcase">
-    <div class="showcase-heading">
-        <span class="section-kicker">RESEARCH SIGNATURE / 01</span>
-        <h2>Reading the invisible signals.</h2>
-        <p>Visualising the spectral feature groups and vineyard data behind the classification research.</p>
-    </div>
-
-    <div class="showcase-grid">
-        <div class="leaf-visual-card">
-            <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=1000&q=85"
-                 alt="Green grape leaves in a vineyard">
-            <div class="leaf-overlay">
-                <span>FIELD OBSERVATION</span>
-                <h3>Grapevine health research</h3>
-                <p>Hyperspectral measurements · 204 input features</p>
-            </div>
-            <div class="spectral-orbit"></div>
-        </div>
-
-        <div class="feature-panel">
-            <span class="mini-label">FEATURE IMPORTANCE</span>
-            <h3>Where the signal matters</h3>
-            <p>Top grouped feature contributions from model analysis.</p>
-
-            <div class="spectral-line">
-                <div><span>Var109–118</span><strong>0.086618</strong></div>
-                <div class="signal-track"><i style="width:100%"></i></div>
-            </div>
-            <div class="spectral-line">
-                <div><span>Var99–108</span><strong>0.025732</strong></div>
-                <div class="signal-track"><i style="width:29.7%"></i></div>
-            </div>
-            <div class="spectral-line">
-                <div><span>Var89–98</span><strong>0.008913</strong></div>
-                <div class="signal-track"><i style="width:10.3%"></i></div>
-            </div>
-            <small>Grouped feature importance values, not wavelength measurements.</small>
-        </div>
-    </div>
-</section>
-
-<section class="field-section">
-    <div class="section-intro">
+      <div class="closing">
         <div>
-            <span class="section-kicker">FIELD ATLAS / 02</span>
-            <h2>Five vineyard plots. One research dataset.</h2>
-            <p>Distribution of 204 aggregated grapevine samples.</p>
+          <span class="eyebrow">READY WHEN YOU ARE</span>
+          <h2>Start with a sample.<br>Move towards healthier vines.</h2>
         </div>
-        <span class="section-index">DATASET OVERVIEW</span>
+
+        <button class="button button-dark" data-page="analyze">
+          Start analysis ↗
+        </button>
+      </div>
+
+    </section>
+
+
+    <!-- ANALYSIS WORKSPACE -->
+    <section class="page" id="page-analyze">
+
+      <div class="page-banner">
+        <span class="eyebrow">02 / ANALYSIS</span>
+        <h1>Let's examine<br><em>your sample.</em></h1>
+
+        {% if user_type == "personal" %}
+          <p>Upload one to three clear photographs of the same grapevine leaf.</p>
+        {% else %}
+          <p>Upload a compatible spectral CSV sample to run the trained TerraSpectra model.</p>
+        {% endif %}
+      </div>
+
+
+      <div class="workspace">
+
+        {% if user_type == "personal" %}
+
+        <!-- PERSONAL / HOME USE -->
+        <div class="upload-panel">
+
+          <div class="panel-heading">
+            <div>
+              <span class="mono">PERSONAL PLANT CHECK</span>
+              <h2>Choose leaf photographs.</h2>
+            </div>
+
+            <span class="pill">1–3 IMAGES</span>
+          </div>
+<form
+    method="POST"
+    action="{{ url_for('analyze_personal') }}"
+    enctype="multipart/form-data"
+    id="personalAnalysisForm">
+
+    <label class="dropzone" id="imageDropzone" for="leaf_images">
+
+        <input
+            type="file"
+            id="leaf_images"
+            name="leaf_images"
+            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+            multiple
+            required
+        >
+
+        <span class="upload-symbol">↑</span>
+        <strong>Select leaf photographs</strong>
+        <span>JPG, PNG or WEBP · 1–3 images of the same plant</span>
+        <small>USE CLEAR, WELL-LIT PHOTOGRAPHS</small>
+        <b id="leafFileName">No images selected</b>
+
+    </label>
+
+    <div id="imagePreview" class="image-preview" aria-live="polite"></div>
+
+    <div class="format-info">
+        <span>TIP</span>
+        <div>
+            <strong>For a useful visual review</strong>
+            <p>
+                Keep the leaf in focus and fully visible.
+                Avoid blur, strong shadows and overlapping leaves.
+                Photograph both sides if possible.
+            </p>
+        </div>
     </div>
 
-    <div class="plot-grid">
-        <div class="plot-card"><span>01</span><strong>50</strong><p>Couffouleux</p><div class="plot-bar"><i style="width:100%"></i></div></div>
-        <div class="plot-card"><span>02</span><strong>50</strong><p>DEVT</p><div class="plot-bar"><i style="width:100%"></i></div></div>
-        <div class="plot-card"><span>03</span><strong>35</strong><p>Lisle-sur-Tarn</p><div class="plot-bar"><i style="width:70%"></i></div></div>
-        <div class="plot-card"><span>04</span><strong>46</strong><p>Rabastens</p><div class="plot-bar"><i style="width:92%"></i></div></div>
-        <div class="plot-card"><span>05</span><strong>23</strong><p>Terral</p><div class="plot-bar"><i style="width:46%"></i></div></div>
-    </div>
-    <div class="dataset-total"><strong>204</strong><span>AGGREGATED SAMPLES ACROSS FIVE PLOTS</span></div>
-</section>
+    <button type="submit" class="primary-btn">
+        Analyse Leaf Photographs
+    </button>
 
-<section class="section-intro" id="prediction">
-    <div>
-        <span class="section-kicker">03 / SAMPLE ANALYSIS</span>
-        <h2>Enter the analysis workspace.</h2>
-        <p>Upload spectral measurements to generate a machine-learning classification.</p>
-    </div>
-    <span class="section-index">PREDICTION LAB</span>
-</section>
+</form>
 
-<section class="upload-panel">
-    <div class="upload-information">
-        <div class="panel-icon">↗</div>
-        <span class="mini-label">CLASSIFICATION WORKSPACE</span>
-        <h3>Analyse a spectral sample.</h3>
-        <p>Submit a CSV containing the numerical spectral measurements required by the trained model.</p>
-        <ul>
-            <li>204 spectral input features</li>
-            <li>CSV format supported</li>
-            <li>Numeric measurements required</li>
-            <li>First sample row is analysed</li>
-        </ul>
-    </div>
+          <div class="notice">
+            <strong>IMAGE ANALYSIS NOT YET CONNECTED</strong>
+            <p>
+              Your images can be selected and previewed here, but this
+              version does not yet include a trained image-classification
+              model. It will not produce a disease prediction from
+              photographs until that model is integrated.
+            </p>
+          </div>
 
-    <div class="upload-workspace">
-        <form method="POST" enctype="multipart/form-data">
-            <label for="spectral_file" class="drop-zone">
-                <span class="upload-cloud">↑</span>
-                <strong>Bring your spectral data</strong>
-                <span id="file-name">Choose a CSV file from your computer</span>
-                <input type="file" name="spectral_file" id="spectral_file" accept=".csv" required>
-                <span class="browse-label">SELECT CSV FILE</span>
+        </div>
+
+
+        <aside class="pipeline-panel">
+
+          <span class="mono">PERSONAL WORKFLOW</span>
+          <h3>Capture. Review.<br>Take action.</h3>
+
+          <div class="pipeline-step">
+            <i>01</i>
+            <div>
+              <b>Choose images</b>
+              <small>One to three leaf photographs</small>
+            </div>
+          </div>
+
+          <div class="pipeline-line"></div>
+
+          <div class="pipeline-step">
+            <i>02</i>
+            <div>
+              <b>Check image quality</b>
+              <small>Focus and leaf visibility</small>
+            </div>
+          </div>
+
+          <div class="pipeline-line"></div>
+
+          <div class="pipeline-step">
+            <i>03</i>
+            <div>
+              <b>Image model</b>
+              <small>Requires model integration</small>
+            </div>
+          </div>
+
+        </aside>
+
+
+        {% else %}
+
+        <!-- LARGE FARM / LAND USE -->
+        <div class="upload-panel">
+
+          <div class="panel-heading">
+            <div>
+              <span class="mono">FARM / FIELD DATA</span>
+              <h2>Upload spectral data.</h2>
+            </div>
+
+            <span class="pill">CSV INPUT</span>
+          </div>
+
+         <form
+    method="POST"
+    action="{{ url_for('index') }}"
+    enctype="multipart/form-data"
+    id="analysisForm">
+
+            <label class="dropzone" id="dropzone" for="spectral_file">
+
+              <input
+                type="file"
+                name="spectral_file"
+                id="spectral_file"
+                accept=".csv,text/csv"
+                required
+              >
+
+              <span class="upload-symbol">↑</span>
+              <strong>Drop your CSV file here</strong>
+              <span>or <u>browse files</u> from your device</span>
+              <small>CSV FORMAT · MAXIMUM 10 MB</small>
+              <b id="fileName">No file selected</b>
+
             </label>
-            <button type="submit" class="analyze-button">Run classification <span>→</span></button>
-        </form>
-        <p class="upload-footnote">The current application analyses the first sample row in the uploaded CSV.</p>
-    </div>
-</section>
 
-{% if error %}
-<section class="error-panel">
-    <strong>Analysis could not be completed</strong>
-    <p>{{ error }}</p>
-</section>
-{% endif %}
+            <div class="format-info">
+              <span>CSV</span>
 
-{% if prediction %}
-<section class="prediction-panel">
-    <div class="section-intro">
-        <div>
-            <span class="section-kicker">04 / CLASSIFICATION OUTPUT</span>
-            <h2>Your sample analysis.</h2>
-            <p>Result generated from the uploaded spectral measurements.</p>
+              <div>
+                <strong>Dataset format</strong>
+                <p>
+                  204 spectral columns, or 208 columns including
+                  four metadata columns. Include a header and at
+                  least one sample row.
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="button button-dark submit-button"
+              id="submitButton"
+            >
+              Analyse spectral sample <span>↗</span>
+            </button>
+
+            <p class="privacy-note">
+              ● The uploaded CSV is processed by the existing prediction endpoint.
+            </p>
+
+          </form>
+
+          {% if error %}
+          <div class="error-message" role="alert">
+            <strong>Unable to process the sample</strong>
+            <p>{{ error }}</p>
+          </div>
+          {% endif %}
+
         </div>
-        <span class="result-status">ANALYSIS COMPLETE</span>
-    </div>
 
-    <div class="prediction-main">
-        <div>
-            <span class="result-caption">PREDICTED GRAPEVINE CLASS</span>
+
+        <aside class="pipeline-panel">
+
+          <span class="mono">SPECTRAL ANALYSIS</span>
+          <h3>From spectral input<br>to class estimate.</h3>
+
+          <div class="pipeline-step">
+            <i>01</i>
+            <div>
+              <b>StandardScaler</b>
+              <small>Feature standardization</small>
+            </div>
+          </div>
+
+          <div class="pipeline-line"></div>
+
+          <div class="pipeline-step">
+            <i>02</i>
+            <div>
+              <b>Principal Component Analysis</b>
+              <small>Retain 95% variance</small>
+            </div>
+          </div>
+
+          <div class="pipeline-line"></div>
+
+          <div class="pipeline-step">
+            <i>03</i>
+            <div>
+              <b>Logistic Regression</b>
+              <small>Balanced class weights</small>
+            </div>
+          </div>
+
+          <div class="pipeline-output">
+            OUTPUT <strong>3-CLASS PROBABILITY</strong>
+          </div>
+
+        </aside>
+
+        {% endif %}
+
+      </div>
+    </section>
+
+
+    <!-- RESULTS AND ACTION PLAN -->
+    <section class="page" id="page-results">
+
+      <div class="page-banner">
+        <span class="eyebrow">03 / RESULTS &amp; ACTION PLAN</span>
+        <h1>Understand the<br><em>next step.</em></h1>
+        <p>
+          Review available findings and practical precautions.
+          Model outputs are screening estimates, not confirmed diagnoses.
+        </p>
+      </div>
+
+
+      {% if prediction %}
+
+      <div class="prediction-result" id="predictionResult">
+
+        <div class="result-heading">
+          <div>
+            <span class="eyebrow">ANALYSIS COMPLETE</span>
+            <h2>Your sample's <em>result.</em></h2>
+          </div>
+
+          <span class="pill result-pill">MODEL RESPONSE RECEIVED</span>
+        </div>
+
+
+        <div class="result-content">
+
+          <div class="predicted-class">
+
+            <span class="mono">PREDICTED CLASS</span>
+
+            <div class="result-icon">◎</div>
+
             <h3>{{ prediction.class_name }}</h3>
-            <p>Class identifier: {{ prediction.class_code }}</p>
-        </div>
-        <div class="confidence-display">
-            <strong>{{ prediction.confidence }}<small>%</small></strong>
-            <span>Prediction confidence</span>
-        </div>
-    </div>
 
-    <div class="probability-panel">
-        <h4>Class probability distribution</h4>
-        {% for item in prediction.probabilities %}
-        <div class="probability-row">
-            <div class="probability-heading"><span>{{ item.name }}</span><strong>{{ item.value }}%</strong></div>
-            <div class="progress-track"><div class="progress-fill" style="width: {{ item.value }}%"></div></div>
-        </div>
-        {% endfor %}
-    </div>
-    <p class="disclaimer">Experimental machine-learning output. This result is not a confirmed agricultural diagnosis.</p>
-</section>
-{% endif %}
+            <p>Highest model probability</p>
 
-<section id="evaluation">
-    <div class="section-intro">
-        <div>
-            <span class="section-kicker">05 / PERFORMANCE INTELLIGENCE</span>
-            <h2>Measuring model performance.</h2>
-            <p>Plot-based validation across the five vineyard locations.</p>
-        </div>
-        <span class="section-index">MODEL EVALUATION</span>
-    </div>
+            <strong>
+              {{ "%.2f"|format(prediction.confidence) }}<small>%</small>
+            </strong>
 
-    <div class="evaluation-panel">
-        <div class="evaluation-title">
-            <div>
-                <span class="mini-label">REFERENCE EXPERIMENT</span>
-                <h3>Fixed baseline model</h3>
-                <p>PCA + Logistic Regression · Balanced class weights</p>
+            <span class="mono">MODEL CONFIDENCE</span>
+
+          </div>
+
+
+          <div class="probability-panel">
+
+            <span class="mono">CLASS PROBABILITY BREAKDOWN</span>
+            <h3>Model estimates</h3>
+
+            {% for item in prediction.probabilities %}
+
+            <div class="probability-item">
+
+              <div>
+                <span>{{ item.name }}</span>
+                <b>{{ "%.2f"|format(item.value) }}%</b>
+              </div>
+
+              <div class="probability-track">
+                <i style="width:{{ item.value }}%"></i>
+              </div>
+
             </div>
-            <span class="tag">BASELINE</span>
-        </div>
-        <div class="metric-grid">
-            <div class="metric-card"><span>Accuracy</span><strong>69.12<small>%</small></strong><p>Overall prediction accuracy</p></div>
-            <div class="metric-card"><span>Overall Macro F1</span><strong>69.81<small>%</small></strong><p>Class-balanced performance</p></div>
-            <div class="metric-card"><span>Mean Fold F1</span><strong>71.07<small>%</small></strong><p>Average across five plots</p></div>
-            <div class="metric-card"><span>Variance Retained</span><strong>95<small>%+</small></strong><p>PCA dimensionality reduction</p></div>
-        </div>
-    </div>
 
-    <div class="evaluation-panel nested-panel">
-        <div class="evaluation-title">
-            <div>
-                <span class="mini-label">MODEL SELECTION EXPERIMENT</span>
-                <h3>Nested LOPO validation</h3>
-                <p>Inner plot-based tuning · Independent outer-fold evaluation</p>
-            </div>
-            <span class="tag tag-blue">NESTED LOPO</span>
-        </div>
-        <div class="metric-grid">
-            <div class="metric-card featured"><span>Accuracy</span><strong>70.59<small>%</small></strong><p>Outer-fold predictions</p></div>
-            <div class="metric-card featured"><span>Overall Macro F1</span><strong>71.33<small>%</small></strong><p>All outer-fold predictions</p></div>
-            <div class="metric-card featured"><span>Mean Outer Fold F1</span><strong>72.77<small>%</small></strong><p>Average of five outer folds</p></div>
-            <div class="metric-card featured"><span>Evaluated Samples</span><strong>204</strong><p>Five vineyard plots</p></div>
-        </div>
+            {% endfor %}
 
-        <div class="class-results">
-            <div class="subsection-heading"><h4>Class-wise performance</h4><span>F1 SCORE</span></div>
-            <div class="class-row"><div><span>Other disease <small>(non)</small></span><strong>68%</strong></div><div class="progress-track"><div class="performance-fill" style="width:68%"></div></div></div>
-            <div class="class-row"><div><span>Flavescence dorée <small>(oui)</small></span><strong>69%</strong></div><div class="progress-track"><div class="performance-fill" style="width:69%"></div></div></div>
-            <div class="class-row"><div><span>Healthy <small>(sain)</small></span><strong>77%</strong></div><div class="progress-track"><div class="performance-fill" style="width:77%"></div></div></div>
-        </div>
-    </div>
+            <p>
+              These are model estimates, not calibrated diagnostic certainty.
+            </p>
 
-    <div class="comparison-panel">
-        <div class="comparison-heading">
-            <div><span class="mini-label">EXPERIMENTAL COMPARISON</span><h3>Baseline vs nested validation</h3><p>Both procedures use the same five vineyard plots.</p></div>
-            <div class="improvement-indicator"><strong>+1.70</strong><span>Mean Macro F1<br>percentage points</span></div>
-        </div>
-        <div class="comparison-table-wrap">
-            <table>
-                <thead><tr><th>Evaluation metric</th><th>Baseline</th><th>Nested LOPO</th></tr></thead>
-                <tbody>
-                    <tr><td>Accuracy</td><td>69.12%</td><td>70.59%</td></tr>
-                    <tr><td>Overall Macro F1</td><td>69.81%</td><td>71.33%</td></tr>
-                    <tr><td>Mean Fold Macro F1</td><td>71.07%</td><td>72.77%</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
+          </div>
 
-    <div class="methodology-panel">
-        <span class="mini-label">VALIDATION METHODOLOGY</span>
-        <h3>Testing generalisation across vineyard plots.</h3>
-        <p>Nested Leave-One-Plot-Out validation uses inner validation to select class weights using four plots, while the fifth plot remains held out for outer evaluation. This process is repeated across all five plots.</p>
-        <div class="methodology-stats">
-            <div><strong>5</strong><span>Outer folds</span></div>
-            <div><strong>4</strong><span>Training plots per outer fold</span></div>
-            <div><strong>204</strong><span>Total samples</span></div>
         </div>
-        <p class="methodology-warning">Results are preliminary and based on a small dataset of 204 aggregated samples. Nested validation evaluates the model-selection procedure; the currently deployed prediction model remains the original PCA + Logistic Regression model and has not been replaced.</p>
-    </div>
-</section>
+      </div>
 
-<section class="details-section">
-    <div class="section-intro">
-        <div><span class="section-kicker">06 / TECHNICAL SPECIFICATIONS</span><h2>Inside the intelligence.</h2><p>The components powering the TerraSpectra research pipeline.</p></div>
-    </div>
-    <div class="details-grid">
-        <div class="detail-card"><span>01 · CLASSIFIER</span><strong>Logistic Regression</strong><p>Multiclass classification algorithm</p></div>
-        <div class="detail-card"><span>02 · DIMENSIONALITY REDUCTION</span><strong>Principal Component Analysis</strong><p>95% variance retention target</p></div>
-        <div class="detail-card"><span>03 · INPUT</span><strong>204 Spectral Features</strong><p>Hyperspectral measurements</p></div>
-        <div class="detail-card"><span>04 · OUTPUT</span><strong>Three Grapevine Classes</strong><p>non · oui · sain</p></div>
-    </div>
-</section>
+
+      <div class="validation-cards">
+
+        <article>
+          <span class="mono">NEXT STEPS</span>
+          <h3>What to do next</h3>
+
+          <ol>
+            <li>
+              <b>Inspect the plant</b>
+              <small>Check nearby leaves and vines for similar symptoms.</small>
+            </li>
+
+            <li>
+              <b>Record observations</b>
+              <small>Note the date, location and visible changes.</small>
+            </li>
+
+            <li>
+              <b>Seek confirmation</b>
+              <small>
+                Consult a qualified agronomist or plant-health specialist
+                before treatment.
+              </small>
+            </li>
+          </ol>
+        </article>
+
+
+        <article class="limitations">
+          <span class="mono">PRECAUTIONS</span>
+          <h3>Protect the vineyard</h3>
+
+          <p>
+            Use clean tools, avoid moving potentially affected plant
+            material between areas, and follow local agricultural guidance.
+          </p>
+
+          <p>
+            Do not apply pesticides or remove plants solely on the basis
+            of this model output.
+          </p>
+        </article>
+
+      </div>
+
+
+      {% else %}
+
+      <div class="notice">
+
+        <strong>NO ANALYSIS RESULT YET</strong>
+
+        <p>
+          Complete a supported spectral CSV analysis first.
+          Personal image analysis will become available after a
+          compatible image model is integrated.
+        </p>
+
+        <button class="button button-dark" data-page="analyze">
+          Go to Analyse Sample ↗
+        </button>
+
+      </div>
+
+      {% endif %}
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <a href="#" class="brand" data-page="welcome">
+      <span class="brand-icon">T.</span>
+      <span>TERRA<span class="brand-light">SPECTRA</span><small>VINEYARD INTELLIGENCE</small></span>
+    </a>
+
+    <span>HYPERSPECTRAL CROP DISEASE FORECASTING</span>
+    <span>RESEARCH SCREENING INTERFACE · 2026</span>
+
+  </footer>
 
 </div>
-</main>
 
-<footer class="footer">
-    <a href="/" class="footer-brand">TerraSpectra<span>.</span></a>
-    <p>Hyperspectral intelligence for grapevine health classification.</p>
-    <span>RESEARCH PROJECT · 2026</span>
-</footer>
+
+<div class="toast" id="toast">
+  Sending sample to model…
+</div>
+
 
 <script>
-const fileInput = document.getElementById("spectral_file");
-const fileName = document.getElementById("file-name");
+(() => {
 
-if (fileInput && fileName) {
-    fileInput.addEventListener("change", function () {
-        fileName.textContent = this.files.length
-            ? this.files[0].name
-            : "Choose a CSV file from your computer";
+  const pages = [...document.querySelectorAll('.page')];
+  const navItems = [...document.querySelectorAll('.nav-item')];
+  const nav = document.getElementById('navigation');
+
+
+  // PAGE NAVIGATION
+  function openPage(name) {
+
+    pages.forEach(page => {
+      page.classList.toggle(
+        'active',
+        page.id === 'page-' + name
+      );
     });
-}
+
+    navItems.forEach(item => {
+      item.classList.toggle(
+        'active',
+        item.dataset.page === name
+      );
+    });
+
+    if (nav) {
+      nav.classList.remove('open');
+    }
+
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }
+
+
+  document.querySelectorAll('[data-page]').forEach(button => {
+
+    button.addEventListener('click', event => {
+
+      event.preventDefault();
+
+      openPage(button.dataset.page);
+
+    });
+
+  });
+
+
+  // MOBILE MENU
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  if (mobileMenu && nav) {
+
+    mobileMenu.addEventListener('click', () => {
+      nav.classList.toggle('open');
+    });
+
+  }
+
+
+  // LARGE FARM CSV UPLOAD
+  const input = document.getElementById('spectral_file');
+  const zone = document.getElementById('dropzone');
+  const fileName = document.getElementById('fileName');
+  const form = document.getElementById('analysisForm');
+  const submit = document.getElementById('submitButton');
+
+
+  if (input && zone && fileName) {
+
+    function updateFile(file) {
+
+      if (!file) return;
+
+      fileName.textContent = file.name;
+      zone.classList.add('file-selected');
+
+    }
+
+
+    input.addEventListener('change', () => {
+      updateFile(input.files[0]);
+    });
+
+
+    ['dragenter', 'dragover'].forEach(type => {
+
+      zone.addEventListener(type, event => {
+
+        event.preventDefault();
+        zone.classList.add('dragging');
+
+      });
+
+    });
+
+
+    ['dragleave', 'drop'].forEach(type => {
+
+      zone.addEventListener(type, event => {
+
+        event.preventDefault();
+        zone.classList.remove('dragging');
+
+      });
+
+    });
+
+
+    zone.addEventListener('drop', event => {
+
+      const file = event.dataTransfer.files[0];
+
+      if (!file) return;
+
+      const transfer = new DataTransfer();
+
+      transfer.items.add(file);
+
+      input.files = transfer.files;
+
+      updateFile(file);
+
+    });
+
+
+    if (form) {
+
+      form.addEventListener('submit', event => {
+
+        const file = input.files[0];
+
+        if (!file) return;
+
+
+        if (!file.name.toLowerCase().endsWith('.csv')) {
+
+          event.preventDefault();
+
+          fileName.textContent = 'Please select a CSV file';
+
+          return;
+
+        }
+
+
+        if (file.size > 10 * 1024 * 1024) {
+
+          event.preventDefault();
+
+          fileName.textContent = 'File exceeds the 10 MB limit';
+
+          return;
+
+        }
+
+
+        if (submit) {
+
+          submit.disabled = true;
+
+          submit.innerHTML =
+            'Analysing sample <span class="spinner"></span>';
+
+        }
+
+
+        const toast = document.getElementById('toast');
+
+        if (toast) {
+          toast.classList.add('visible');
+        }
+
+      });
+
+    }
+
+  }
+
+
+  // PERSONAL IMAGE SELECTION AND PREVIEW
+  // This is a preview only, not an ML prediction.
+  const imageInput = document.getElementById('leaf_images');
+  const imageDropzone = document.getElementById('imageDropzone');
+  const imageNames = document.getElementById('leafFileName');
+  const imagePreview = document.getElementById('imagePreview');
+
+
+  if (imageInput && imageNames && imagePreview) {
+
+    imageInput.addEventListener('change', () => {
+
+      const files = [...imageInput.files];
+
+      imagePreview.innerHTML = '';
+
+
+      if (files.length < 1 || files.length > 3) {
+
+        imageNames.textContent =
+          'Please select between 1 and 3 images';
+
+        imageInput.value = '';
+
+        return;
+
+      }
+
+
+      const invalid = files.some(file => {
+
+        return ![
+          'image/jpeg',
+          'image/png'
+        ].includes(file.type);
+
+      });
+
+
+      if (invalid) {
+
+        imageNames.textContent =
+          'Only JPG and PNG images are accepted';
+
+        imageInput.value = '';
+
+        return;
+
+      }
+
+
+      imageNames.textContent =
+        files.length + ' image(s) selected';
+
+
+      files.forEach(file => {
+
+        const card = document.createElement('div');
+
+        card.className = 'image-preview-item';
+
+
+        const img = document.createElement('img');
+
+        img.alt = 'Selected leaf photograph preview';
+
+        img.src = URL.createObjectURL(file);
+
+
+        const caption = document.createElement('small');
+
+        caption.textContent = file.name;
+
+
+        card.append(img, caption);
+
+        imagePreview.appendChild(card);
+
+      });
+
+    });
+
+
+    // IMAGE DRAG AND DROP
+    if (imageDropzone) {
+
+      ['dragenter', 'dragover'].forEach(type => {
+
+        imageDropzone.addEventListener(type, event => {
+
+          event.preventDefault();
+
+          imageDropzone.classList.add('dragging');
+
+        });
+
+      });
+
+
+      ['dragleave', 'drop'].forEach(type => {
+
+        imageDropzone.addEventListener(type, event => {
+
+          event.preventDefault();
+
+          imageDropzone.classList.remove('dragging');
+
+        });
+
+      });
+
+
+      imageDropzone.addEventListener('drop', event => {
+
+        event.preventDefault();
+
+        if (event.dataTransfer.files.length) {
+
+          const transfer = new DataTransfer();
+
+          [...event.dataTransfer.files]
+            .slice(0, 3)
+            .forEach(file => transfer.items.add(file));
+
+          imageInput.files = transfer.files;
+
+          imageInput.dispatchEvent(
+            new Event('change')
+          );
+
+        }
+
+      });
+
+    }
+
+  }
+
+
+  // AUTOMATIC PAGE SELECTION AFTER CSV SUBMISSION
+  {% if prediction %}
+
+    openPage('results');
+
+  {% elif error %}
+
+    openPage('analyze');
+
+  {% endif %}
+
+
+})();
 </script>
+
 </body>
 </html>
