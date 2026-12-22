@@ -223,3 +223,8 @@ __marimo__/
 !/data/raw/.gitkeep
 
 reports/figures/api
+
+# Local backup and temporary files
+app/app_backup.py
+temp/
+terraspectra_users.db
